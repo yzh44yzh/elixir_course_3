@@ -1,0 +1,34 @@
+<.simple_form :let={f} for={@changeset} action={@action}>
+  <.error :if={@changeset.action}>
+    Oops, something went wrong! Please check the errors below.
+  </.error>
+  <.input field={f[:first_name]} type="text" label="First name" />
+  <.input field={f[:surname]} type="text" label="Surname" />
+  <.input field={f[:last_name]} type="text" label="Last name" />
+  <.input field={f[:personal_id]} type="text" label="Personal ID" />
+  <.input field={f[:date_of_birth]} type="date" label="Date of Birth" />
+  <.input
+    field={f[:role_ids]}
+    type="select"
+    label="Roles"
+    multiple={true}
+    options={BeTeam.Teams.list_roles_for_select(@changeset.data)}
+  />
+  <.input field={f[:description]} type="textarea" label="Description" />
+  <p><b>Team ID</b>: <%= @changeset.data.team_id %></p>
+  <BeTeamWeb.TeamHTML.team_selector
+    selector_name="employee[team_id]"
+    selected_team_id={@changeset.data.team_id}
+  />
+  <.input
+    field={f[:lead_id]}
+    type="select"
+    name="employee[lead_id]"
+    label="Employee Lead:"
+    prompt="Select lead:"
+    options={BeTeam.Teams.list_lead_employees_for_select()}
+  />
+  <:actions>
+    <.button>Save Employee</.button>
+  </:actions>
+</.simple_form>

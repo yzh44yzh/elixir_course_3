@@ -1,0 +1,10 @@
+<.header>
+  Enter Token
+</.header>
+
+<.simple_form :let={f} for={%{}} action={~p"/sign_in"}>
+  <.input field={f[:token]} type="text" label="Name" />
+  <:actions>
+    <.button>Enter</.button>
+  </:actions>
+</.simple_form>

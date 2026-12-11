@@ -1,0 +1,39 @@
+<.header>
+  Team <%= @team.id %>
+  <:subtitle>This is a team record from your database.</:subtitle>
+  <:actions>
+    <.link href={~p"/teams/#{@team}/edit"}>
+      <.button>Edit team</.button>
+    </.link>
+  </:actions>
+</.header>
+
+<.list>
+  <:item title="Name"><%= @team.name %></:item>
+  <:item title="Type"><.team_type type_id={@team.type_id} /></:item>
+  <:item title="Team Lead">
+    <BeTeamWeb.EmployeeHTML.employee_name employee={@team.team_lead} />
+  </:item>
+  <:item title="Description"><%= @team.description %></:item>
+</.list>
+
+<div style="margin-top: 50px;">
+  <.header>Team Lead:</.header>
+  <%= if @team.team_lead != nil do %>
+    <ul>
+      <li>First name: <%= @team.team_lead.first_name %></li>
+      <li>Surname:<%= @team.team_lead.surname %></li>
+      <li>Last name: <%= @team.team_lead.last_name %></li>
+      <li>Zodiac: <BeTeamWeb.EmployeeHTML.show_zodiac date={@team.team_lead.date_of_birth} /></li>
+    </ul>
+  <% else %>
+    Unknown
+  <% end %>
+</div>
+
+<div style="margin-top: 50px;">
+  <.header>Team Members:</.header>
+  <BeTeamWeb.EmployeeHTML.employee_list employees={@team_members} show_team_info={false} />
+</div>
+
+<.back navigate={~p"/teams"}>Back to teams</.back>

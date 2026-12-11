@@ -1,0 +1,26 @@
+<.header>
+  Employee <%= @employee.id %>
+  <:subtitle>This is a employee record from your database.</:subtitle>
+  <:actions>
+    <.link href={~p"/employees/#{@employee}/edit"}>
+      <.button>Edit employee</.button>
+    </.link>
+  </:actions>
+</.header>
+
+<.list>
+  <:item title="First name"><%= @employee.first_name %></:item>
+  <:item title="Surname"><%= @employee.surname %></:item>
+  <:item title="Last name"><%= @employee.last_name %></:item>
+  <:item title="Personal ID"><%= @employee.personal_id %></:item>
+  <:item title="Date of Birth"><%= @employee.date_of_birth %></:item>
+  <:item title="Zodiac"><.show_zodiac date={@employee.date_of_birth} detailed={true} /></:item>
+  <:item title="Roles"><.show_roles employee={@employee} /></:item>
+  <:item title="Team"><.show_team team_id={@employee.team_id} /></:item>
+  <:item title="Employee Lead">
+    <BeTeamWeb.EmployeeHTML.employee_name employee={@employee.lead} />
+  </:item>
+  <:item title="Description"><%= @employee.description %></:item>
+</.list>
+
+<.back navigate={~p"/employees"}>Back to employees</.back>

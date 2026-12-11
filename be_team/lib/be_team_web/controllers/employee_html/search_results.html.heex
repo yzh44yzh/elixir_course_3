@@ -1,0 +1,12 @@
+<.header>
+  Search Results
+  <:actions>
+    <.link href={~p"/employees/search"}>
+      <.button>Search Employee</.button>
+    </.link>
+  </:actions>
+</.header>
+
+<.employee_list employees={@employees} />
+
+<.back navigate={~p"/employees"}>Back to employees</.back>

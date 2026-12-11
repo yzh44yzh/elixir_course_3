@@ -1,0 +1,33 @@
+<.header>
+  Search Employee
+</.header>
+
+<.simple_form :let={f} for={@changeset} action={~p"/employees/search"}>
+  <.error :if={@changeset.errors[:filter]}>
+    <%= @changeset.errors[:filter] |> elem(0) %>
+  </.error>
+  <.input field={f[:name]} type="text" label="Name" />
+  <.input field={f[:personal_id]} type="text" label="Personal ID" />
+  <.input field={f[:description]} type="text" label="Description" />
+  <.input
+    field={f[:team_ids]}
+    type="select"
+    label="Teams"
+    multiple={true}
+    options={BeTeam.Teams.list_teams_for_select()}
+  />
+  <.input
+    field={f[:role_ids]}
+    type="select"
+    label="Roles"
+    multiple={true}
+    options={BeTeam.Teams.list_roles_for_select()}
+  />
+  <.input field={f[:date_of_birth_from]} type="date" label="Date of Birth From" />
+  <.input field={f[:date_of_birth_to]} type="date" label="Date of Birth To" />
+  <:actions>
+    <.button>Search</.button>
+  </:actions>
+</.simple_form>
+
+<.back navigate={~p"/employees"}>Back to employees</.back>

@@ -1,0 +1,33 @@
+<.header>
+  New Request
+</.header>
+
+<.simple_form :let={f} for={@changeset} action={~p"/requests"}>
+  <.error :if={@changeset.action}>
+    Oops, something went wrong! Please check the errors below.
+  </.error>
+  <.input
+    field={f[:receiver_id]}
+    type="select"
+    name="request[receiver_id]"
+    label="Receiver"
+    prompt="Select receiver"
+    options={BeTeam.Teams.list_lead_employees_for_select(@current_user.lead_id)}
+  />
+  <.input
+    field={f[:type]}
+    type="select"
+    name="request[type]"
+    label="Type:"
+    prompt="Select request type:"
+    options={BeTeam.Requests.list_request_types_for_select()}
+  />
+  <.input field={f[:from_date]} type="date" label="From Date" />
+  <.input field={f[:num_days]} type="text" label="Num Days" />
+  <.input field={f[:message]} type="textarea" label="Message" />
+  <:actions>
+    <.button>Create</.button>
+  </:actions>
+</.simple_form>
+
+<.back navigate={~p"/requests"}>Back to requests</.back>

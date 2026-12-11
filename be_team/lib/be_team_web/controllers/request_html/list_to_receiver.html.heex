@@ -1,0 +1,25 @@
+<.header>
+  Requests to me
+  <:actions>
+    <.link href={~p"/requests/"}>
+      <.button>From Me</.button>
+    </.link>
+  </:actions>
+  <:actions>
+    <.link href={~p"/requests/archive"}>
+      <.button>Archive</.button>
+    </.link>
+  </:actions>
+</.header>
+
+<.table id="requests" rows={@requests} row_click={&JS.navigate(~p"/requests/#{&1}")}>
+  <:col :let={request} label="Sender">
+    <BeTeamWeb.EmployeeHTML.employee_name employee={request.sender} />
+  </:col>
+  <:col :let={request} label="Type"><%= request.type %></:col>
+  <:col :let={request} label="Status"><%= request.status %></:col>
+  <:col :let={request} label="Message"><%= request.message %></:col>
+  <:action :let={request}>
+    <.link navigate={~p"/requests/#{request}"}>Show</.link>
+  </:action>
+</.table>

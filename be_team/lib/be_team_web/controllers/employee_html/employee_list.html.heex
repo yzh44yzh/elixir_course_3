@@ -1,0 +1,26 @@
+<.table id="employees" rows={@employees} row_click={&JS.navigate(~p"/employees/#{&1}")}>
+  <:col :let={employee} label="First name"><%= employee.first_name %></:col>
+  <:col :let={employee} label="Surname"><%= employee.surname %></:col>
+  <:col :let={employee} label="Last name"><%= employee.last_name %></:col>
+  <:col :let={employee} label="Zodiac"><.show_zodiac date={employee.date_of_birth} /></:col>
+  <:col :let={employee} label="Roles"><.show_roles employee={employee} /></:col>
+  <:col :let={employee} label="Team">
+    <%= if @show_team_info do %>
+      <.show_team team_id={employee.team_id} />
+    <% end %>
+  </:col>
+  <:col :let={employee} label="Employee Lead">
+    <BeTeamWeb.EmployeeHTML.employee_name employee={employee.lead} />
+  </:col>
+  <:action :let={employee}>
+    <.link navigate={~p"/employees/#{employee}"}>Show</.link>
+  </:action>
+  <:action :let={employee}>
+    <.link navigate={~p"/employees/#{employee}/edit"}>Edit</.link>
+  </:action>
+  <:action :let={employee}>
+    <.link href={~p"/employees/#{employee}"} method="delete" data-confirm="Are you sure?">
+      Delete
+    </.link>
+  </:action>
+</.table>

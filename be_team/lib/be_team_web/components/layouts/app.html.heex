@@ -1,0 +1,49 @@
+<header class="px-4 sm:px-6 lg:px-8">
+  <%= if assigns[:current_user] do %>
+    <div style="padding: 20px;">
+      <img src={~p"/images/bepaid-logo.png"} alt="BePaid" width="150" style="float: left;" />
+      <div style="margin: 10px; margin-left: 170px;">
+        <b style="padding-right: 15px;">Welcome <%= @current_user.first_name %>!</b>
+
+        <%= if String.contains?(Map.get(assigns, :page_title, ""), "Home") do %>
+          <.link href={~p"/"} style="color: #FF8E09">Home</.link>
+        <% else %>
+          <.link href={~p"/"}>Home</.link>
+        <% end %>
+
+        <%= if String.contains?(Map.get(assigns, :page_title, ""), "Employees") do %>
+          | <.link href={~p"/employees"} style="color: #FF8E09">Employees</.link>
+        <% else %>
+          | <.link href={~p"/employees"}>Employees</.link>
+        <% end %>
+
+        <%= if String.contains?(Map.get(assigns, :page_title, ""), "Teams") do %>
+          | <.link href={~p"/teams"} style="color: #FF8E09">Teams</.link>
+        <% else %>
+          | <.link href={~p"/teams"}>Teams</.link>
+        <% end %>
+
+        <%= if String.contains?(Map.get(assigns, :page_title, ""), "Requests") do %>
+          | <.link href={~p"/requests"} style="color: #FF8E09">Requests</.link>
+        <% else %>
+          | <.link href={~p"/requests"}>Requests</.link>
+        <% end %>
+        | <.link href={~p"/sign_out"}>Sign Out</.link>
+      </div>
+    </div>
+  <% else %>
+    <div style="padding: 20px;">
+      <img src={~p"/images/bepaid-logo.png"} alt="BePaid" width="150" style="float: left;" />
+      <div style="margin: 10px; margin-left: 170px;">
+        <.link href={~p"/"} style="color: #FF8E09">Home</.link>
+        | <.link href={~p"/sign_in"}>Sign In</.link>
+      </div>
+    </div>
+  <% end %>
+</header>
+<main class="px-4 py-20 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-2xl">
+    <.flash_group flash={@flash} />
+    <%= @inner_content %>
+  </div>
+</main>

@@ -1,0 +1,32 @@
+<.header>
+  Listing Employees
+  <:actions>
+    <.link href={~p"/employees/new"}>
+      <.button>New Employee</.button>
+    </.link>
+    <.link href={~p"/employees/search"}>
+      <.button>Search Employee</.button>
+    </.link>
+  </:actions>
+</.header>
+
+<div style="margin-top: 30px">
+  Filter by role:
+  <%= if @current_role_id do %>
+    <.link href={~p"/employees/"}>All</.link>
+  <% else %>
+    <.link href={~p"/employees/"} style="color: #FF8E09">All</.link>
+  <% end %>
+  <%= for role <- @roles do %>
+    <%= if role.id == @current_role_id do %>
+      |
+      <.link href={~p"/employees/?role_id=#{role.id}"} style="color: #FF8E09">
+        <%= role.name %>
+      </.link>
+    <% else %>
+      | <.link href={~p"/employees/?role_id=#{role.id}"}><%= role.name %></.link>
+    <% end %>
+  <% end %>
+</div>
+
+<.employee_list employees={@employees} show_team_info={true} />

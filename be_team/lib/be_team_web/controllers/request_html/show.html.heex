@@ -1,0 +1,43 @@
+<.header>
+  Request <%= @request.id %>
+  <:actions>
+    <%= if @allow_edit do %>
+      <.link href={~p"/requests/#{@request}/edit"}>
+        <.button>Edit request</.button>
+      </.link>
+    <% end %>
+    <%= if @allow_approve do %>
+      <.link href={~p"/requests/#{@request}/approve"}>
+        <.button>Approve</.button>
+      </.link>
+      <.link href={~p"/requests/#{@request}/decline"}>
+        <.button>Decline</.button>
+      </.link>
+    <% end %>
+  </:actions>
+</.header>
+
+<%= if @request.type == "vacation" do %>
+  <.list>
+    <:item title="Receiver">
+      <BeTeamWeb.EmployeeHTML.employee_name employee={@request.receiver} />
+    </:item>
+    <:item title="Type"><%= @request.type %></:item>
+    <:item title="From Date"><%= @request.from_date %></:item>
+    <:item title="Num Days"><%= @request.num_days %></:item>
+    <:item title="Status"><%= @request.status %></:item>
+    <:item title="Message"><%= @request.message %></:item>
+  </.list>
+<% else %>
+  <.list>
+    <:item title="Receiver">
+      <BeTeamWeb.EmployeeHTML.employee_name employee={@request.receiver} />
+    </:item>
+    <:item title="Type"><%= @request.type %></:item>
+    <:item title="From Date"><%= @request.from_date %></:item>
+    <:item title="Status"><%= @request.status %></:item>
+    <:item title="Message"><%= @request.message %></:item>
+  </.list>
+<% end %>
+
+<.back navigate={~p"/requests"}>Back to requests</.back>
